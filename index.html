@@ -126,7 +126,10 @@ header {
   font-size: clamp(38px, 6vw, 76px);
   line-height: .98;
   letter-spacing: -4px;
-  font-weight: 500;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #f5f5f5;
 }
 
 .hero-intro {
@@ -648,21 +651,29 @@ footer a:hover {
   }
 
   .hero-heading {
-    top: 15%;
+    top: 10%;
     left: 6%;
+  }
+
+  .eyebrow {
+    margin-bottom: 14px;
   }
 
   .hero-heading h1 {
     font-size: clamp(37px, 10vw, 55px);
-    letter-spacing: -2.5px;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    font-weight: 800;
+    -webkit-text-stroke: 1.25px #f5f5f5;
   }
 
   .hero-intro {
-    top: 27%;
+    top: 26%;
     left: 6%;
-    right: auto;
-    max-width: 230px;
+    right: 6%;
+    max-width: 220px;
     font-size: 11px;
+    line-height: 1.65;
   }
 
   .folder-stage {
