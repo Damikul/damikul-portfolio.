@@ -10,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -36,7 +36,7 @@ html {
 body {
   background: var(--bg);
   color: var(--white);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   overflow-x: hidden;
 }
 
@@ -65,7 +65,7 @@ header {
 }
 
 .logo {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -1px;
@@ -99,8 +99,9 @@ header {
 .hero-sticky {
   position: sticky;
   top: 0;
+  height: 100vh;
   height: 100svh;
-  min-height: 650px;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -112,6 +113,7 @@ header {
 }
 
 .eyebrow {
+  font-family: 'DM Mono', monospace;
   font-size: 10px;
   letter-spacing: 3px;
   color: #888;
@@ -120,7 +122,7 @@ header {
 }
 
 .hero-heading h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(38px, 6vw, 76px);
   line-height: .98;
   letter-spacing: -4px;
@@ -162,17 +164,19 @@ header {
   cursor: pointer;
   perspective: 900px;
   transition: filter .4s ease;
+  isolation: isolate;
 }
 
 .project-folder:hover {
   filter: brightness(1.13);
 }
 
-/* The folder body/back */
+/* FOLDER BODY */
 
 .folder-back {
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: 13px 13px 12px 12px;
   background:
     linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.035) 55%, rgba(255,255,255,.09)),
@@ -184,14 +188,15 @@ header {
     inset 0 -1px 0 rgba(255,255,255,.08);
 }
 
-/* Raised folder tab */
+/* RAISED FOLDER TAB */
 
 .folder-tab {
   position: absolute;
+  z-index: 0;
   left: 17px;
-  top: -17px;
+  top: -22px;
   width: 39%;
-  height: 28px;
+  height: 35px;
   border-radius: 9px 11px 0 0;
   background:
     linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.08)),
@@ -203,11 +208,12 @@ header {
     0 -5px 16px rgba(255,255,255,.025);
 }
 
-/* Front folder cover */
+/* FRONT FOLDER COVER */
 
 .folder-cover {
   position: absolute;
-  inset: 7px 0 0 0;
+  z-index: 2;
+  inset: 11px 0 0 0;
   overflow: hidden;
   border-radius: 9px 10px 12px 12px;
   border: 1px solid rgba(255,255,255,.28);
@@ -218,7 +224,7 @@ header {
     0 12px 30px rgba(0,0,0,.25);
 }
 
-/* Image */
+/* IMAGE */
 
 .folder-cover img {
   position: absolute;
@@ -236,7 +242,7 @@ header {
   opacity: 1;
 }
 
-/* Dark image overlay */
+/* DARK IMAGE OVERLAY */
 
 .folder-cover::before {
   content: "";
@@ -249,7 +255,7 @@ header {
   pointer-events: none;
 }
 
-/* Glass reflection */
+/* GLASS REFLECTION */
 
 .folder-cover::after {
   content: "";
@@ -266,7 +272,7 @@ header {
   pointer-events: none;
 }
 
-/* Folder label */
+/* FOLDER LABEL */
 
 .folder-content {
   position: absolute;
@@ -282,6 +288,7 @@ header {
 
 .folder-number {
   display: block;
+  font-family: 'DM Mono', monospace;
   font-size: 9px;
   letter-spacing: 2px;
   color: rgba(255,255,255,.7);
@@ -289,7 +296,7 @@ header {
 }
 
 .folder-content h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(15px, 2vw, 21px);
   font-weight: 500;
   letter-spacing: -.6px;
@@ -316,7 +323,7 @@ header {
   transform: rotate(45deg);
 }
 
-/* Folder lower edge */
+/* FOLDER LOWER EDGE */
 
 .folder-bottom {
   position: absolute;
@@ -329,7 +336,7 @@ header {
   z-index: -1;
 }
 
-/* Staircase arrangement */
+/* STAIRCASE ARRANGEMENT */
 
 .folder-1 {
   left: 3%;
@@ -361,7 +368,7 @@ header {
   z-index: 5;
 }
 
-/* Scroll indicator */
+/* SCROLL INDICATOR */
 
 .scroll-indicator {
   position: absolute;
@@ -371,6 +378,7 @@ header {
   align-items: center;
   gap: 12px;
   color: #777;
+  font-family: 'DM Mono', monospace;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -401,8 +409,28 @@ header {
   bottom: 32px;
   right: 7%;
   color: #777;
+  font-family: 'DM Mono', monospace;
   font-size: 10px;
   letter-spacing: 2px;
+}
+
+/* CLOVER */
+
+.scroll-clover {
+  position: absolute;
+  left: 50%;
+  bottom: 65px;
+  z-index: 20;
+  font-size: 27px;
+  opacity: 0;
+  transform: translate(-50%, 25px) rotate(-25deg);
+  transition: opacity .6s ease, transform .8s ease;
+  pointer-events: none;
+}
+
+.scroll-clover.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(0deg);
 }
 
 /* ABOUT */
@@ -413,6 +441,7 @@ header {
 }
 
 .section-label {
+  font-family: 'DM Mono', monospace;
   color: #777;
   font-size: 10px;
   letter-spacing: 3px;
@@ -428,7 +457,7 @@ header {
 }
 
 .about-copy h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(32px, 5vw, 65px);
   line-height: 1.05;
   letter-spacing: -3px;
@@ -470,7 +499,7 @@ header {
 }
 
 .expertise h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(38px, 6vw, 76px);
   letter-spacing: -3px;
   font-weight: 500;
@@ -491,7 +520,7 @@ header {
 }
 
 .expertise-item h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(19px, 3vw, 29px);
   font-weight: 400;
   letter-spacing: -1px;
@@ -518,7 +547,7 @@ header {
 }
 
 .marquee span {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(25px, 4vw, 48px);
   color: #777;
   margin-right: 55px;
@@ -537,7 +566,7 @@ header {
 }
 
 .contact h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(45px, 9vw, 110px);
   line-height: .95;
   letter-spacing: -5px;
@@ -618,10 +647,6 @@ footer a:hover {
     height: 590vh;
   }
 
-  .hero-sticky {
-    min-height: 620px;
-  }
-
   .hero-heading {
     top: 15%;
     left: 6%;
@@ -653,8 +678,8 @@ footer a:hover {
 
   .folder-tab {
     left: 12px;
-    top: -13px;
-    height: 22px;
+    top: -17px;
+    height: 27px;
     border-radius: 7px 8px 0 0;
   }
 
@@ -663,7 +688,7 @@ footer a:hover {
   }
 
   .folder-cover {
-    inset: 5px 0 0 0;
+    inset: 8px 0 0 0;
     border-radius: 7px 8px 9px 9px;
   }
 
@@ -703,6 +728,11 @@ footer a:hover {
   .scroll-count {
     right: 6%;
     bottom: 22px;
+  }
+
+  .scroll-clover {
+    bottom: 55px;
+    font-size: 25px;
   }
 
   .section {
@@ -914,6 +944,8 @@ footer a:hover {
 
     <div class="scroll-count" id="scrollCount">01 — 05</div>
 
+    <div class="scroll-clover" id="scrollClover">🍀</div>
+
   </div>
 </section>
 
@@ -1018,6 +1050,7 @@ footer a:hover {
 const hero = document.querySelector('.hero');
 const folders = [...document.querySelectorAll('.project-folder')];
 const scrollCount = document.getElementById('scrollCount');
+const clover = document.getElementById('scrollClover');
 
 let currentProgress = 0;
 let targetProgress = 0;
@@ -1069,6 +1102,12 @@ function updateFolders() {
 
   scrollCount.textContent =
     String(active).padStart(2, '0') + ' — 05';
+
+  if (currentProgress > 0.88) {
+    clover.classList.add('visible');
+  } else {
+    clover.classList.remove('visible');
+  }
 
   if (Math.abs(targetProgress - currentProgress) > 0.001) {
     animationFrame = requestAnimationFrame(updateFolders);
