@@ -3,882 +3,776 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
 <meta name="description" content="DAMIKUL — AI creative specialist, video creator, animator and digital storyteller.">
 <title>DAMIKUL — Creative Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#050505;
-  --fg:#f4f4f1;
-  --muted:#858582;
-  --line:rgba(255,255,255,.15);
-  --mono:"DM Mono",monospace;
-  --sans:"Manrope",sans-serif;
+  --bg: #050505;
+  --white: #f5f5f5;
+  --muted: #858585;
+  --line: rgba(255,255,255,.12);
+  --folder-width: clamp(210px, 32vw, 330px);
+  --folder-height: clamp(145px, 19vw, 195px);
 }
 
-* {box-sizing:border-box}
-html {scroll-behavior:smooth;background:var(--bg)}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--fg);
-  font-family:var(--sans);
-  overflow-x:hidden;
-}
-a {color:inherit;text-decoration:none}
-button {font:inherit;color:inherit}
-::selection {background:#eee;color:#080808}
-
-.noise {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:50;
-  opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
-.progress {
-  position:fixed;
-  top:0;
-  left:0;
-  height:2px;
-  width:0;
-  background:white;
-  z-index:100;
+a {
+  color: inherit;
+  text-decoration: none;
 }
+
+::selection {
+  background: white;
+  color: black;
+}
+
+/* HEADER */
 
 header {
-  height:82px;
-  padding:0 4.2vw;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:60;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:-1px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 .nav {
-  display:flex;
-  gap:clamp(22px,4vw,62px);
-  align-items:center;
+  display: flex;
+  gap: 30px;
 }
 
-.nav a,.mono,.eyebrow {
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
+.nav a {
+  color: #aaa;
+  font-size: 12px;
+  transition: color .3s ease;
 }
 
-.nav a {color:#c5c5c1;transition:color .25s}
-.nav a:hover {color:white}
-
-.talk {
-  border:1px solid rgba(255,255,255,.65);
-  border-radius:99px;
-  padding:12px 20px;
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
+.nav a:hover {
+  color: white;
 }
 
-.menu-btn {
-  display:none;
-  background:none;
-  border:0;
-  font-family:var(--mono);
-  font-size:11px;
-}
-
-/* HERO */
+/* HERO / FOLDER SECTION */
 
 .hero {
-  height:390vh;
-  min-height:2600px;
-  position:relative;
-}
-
-.hero-stage {
-  height:100svh;
-  min-height:700px;
-  position:sticky;
-  top:0;
-  overflow:hidden;
-  padding:140px 4.2vw 50px;
-  display:flex;
-  align-items:center;
+  height: 590vh;
+  position: relative;
   background:
-    radial-gradient(ellipse at 75% 70%,rgba(180,180,180,.12),transparent 48%),
-    radial-gradient(ellipse at 65% 20%,rgba(80,80,100,.08),transparent 45%),
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.045), transparent 55%),
     #050505;
 }
 
-.hero-grid {
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  opacity:.5;
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:9vw 9vw;
-  mask-image:linear-gradient(to bottom,transparent,black 20%,black 85%,transparent);
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 650px;
+  overflow: hidden;
 }
 
-.hero-copy {
-  position:relative;
-  z-index:10;
-  width:38%;
-  max-width:460px;
-  margin-top:-30px;
+.hero-heading {
+  position: absolute;
+  top: 14%;
+  left: 7%;
+  z-index: 10;
 }
 
-.hero-copy .eyebrow {
-  display:block;
-  color:#aaa;
-  margin-bottom:25px;
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
-h1 {
-  font-size:clamp(48px,6.4vw,96px);
-  line-height:.98;
-  letter-spacing:-.075em;
-  margin:0 0 28px;
-  font-weight:700;
+.hero-heading h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: .98;
+  letter-spacing: -4px;
+  font-weight: 500;
 }
 
-h1 span {color:#666}
-
-.hero-copy p {
-  font-family:var(--mono);
-  font-size:11px;
-  line-height:1.9;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:#b7b7b2;
-  max-width:230px;
+.hero-intro {
+  position: absolute;
+  top: 17%;
+  right: 7%;
+  max-width: 220px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+  z-index: 10;
 }
 
-/* FOLDER DISPLAY */
+/* FOLDER STAGE */
 
-.stack-zone {
-  position:absolute;
-  right:1%;
-  top:10%;
-  width:67%;
-  height:84%;
-  perspective:1600px;
-  perspective-origin:50% 48%;
-  z-index:3;
+.folder-stage {
+  position: absolute;
+  width: min(780px, 88vw);
+  height: min(490px, 66vh);
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
 }
 
-.stack-glow {
-  position:absolute;
-  width:90%;
-  height:70%;
-  left:5%;
-  top:20%;
-  background:radial-gradient(ellipse,rgba(210,210,255,.14),transparent 68%);
-  filter:blur(35px);
+/* FOLDER OUTER STRUCTURE */
+
+.project-folder {
+  position: absolute;
+  width: var(--folder-width);
+  height: var(--folder-height);
+  opacity: 1;
+  transform: translateY(0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  cursor: pointer;
+  perspective: 900px;
+  transition: filter .4s ease;
 }
 
-.stack-floor {
-  position:absolute;
-  left:-10%;
-  right:-10%;
-  bottom:0;
-  height:20%;
-  transform:rotateX(70deg);
-  transform-origin:top;
-  border-top:1px solid rgba(255,255,255,.16);
-  background:repeating-linear-gradient(
-    90deg,
-    transparent 0 8vw,
-    rgba(255,255,255,.04) 8.1vw 8.2vw
-  );
+.project-folder:hover {
+  filter: brightness(1.13);
 }
 
-/* Each folder has its own position.
-   This creates the ascending staircase. */
+/* The folder body/back */
 
-.folder {
-  position:absolute;
-  width:43%;
-  height:43%;
-  border:1px solid rgba(255,255,255,.65);
-  border-radius:13px 16px 13px 13px;
-  background:linear-gradient(
-    135deg,
-    rgba(255,255,255,.20),
-    rgba(110,110,120,.09) 28%,
-    rgba(15,15,18,.72) 75%,
-    rgba(255,255,255,.08)
-  );
-  backdrop-filter:blur(17px);
-  -webkit-backdrop-filter:blur(17px);
+.folder-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px 13px 12px 12px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.035) 55%, rgba(255,255,255,.09)),
+    #202020;
+  border: 1px solid rgba(255,255,255,.28);
   box-shadow:
-    0 30px 75px rgba(0,0,0,.72),
-    0 8px 24px rgba(255,255,255,.07),
-    inset 0 1px 1px rgba(255,255,255,.75),
-    inset 0 -1px 1px rgba(255,255,255,.16);
-  transform-style:preserve-3d;
-  overflow:visible;
-  will-change:transform;
-  transition:filter .35s;
+    0 22px 55px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.3),
+    inset 0 -1px 0 rgba(255,255,255,.08);
 }
 
-/* Folder tab */
+/* Raised folder tab */
 
-.folder:before {
-  content:"";
-  position:absolute;
-  top:-23px;
-  left:0;
-  width:36%;
-  height:24px;
-  border:1px solid rgba(255,255,255,.58);
-  border-bottom:0;
-  border-radius:11px 13px 0 0;
-  background:linear-gradient(
-    120deg,
-    rgba(255,255,255,.25),
-    rgba(35,35,40,.9)
+.folder-tab {
+  position: absolute;
+  left: 17px;
+  top: -17px;
+  width: 39%;
+  height: 28px;
+  border-radius: 9px 11px 0 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.08)),
+    #292929;
+  border: 1px solid rgba(255,255,255,.25);
+  border-bottom: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    0 -5px 16px rgba(255,255,255,.025);
+}
+
+/* Front folder cover */
+
+.folder-cover {
+  position: absolute;
+  inset: 7px 0 0 0;
+  overflow: hidden;
+  border-radius: 9px 10px 12px 12px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(25,25,25,.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.3),
+    inset 0 -25px 35px rgba(0,0,0,.22),
+    0 12px 30px rgba(0,0,0,.25);
+}
+
+/* Image */
+
+.folder-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .82;
+  filter: saturate(.78) contrast(1.08);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
+}
+
+.project-folder:hover .folder-cover img {
+  transform: scale(1.07);
+  opacity: 1;
+}
+
+/* Dark image overlay */
+
+.folder-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.04) 0%, rgba(0,0,0,.08) 30%, rgba(0,0,0,.82) 100%),
+    linear-gradient(110deg, rgba(255,255,255,.10), transparent 38%);
+  pointer-events: none;
+}
+
+/* Glass reflection */
+
+.folder-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.19) 0%,
+    rgba(255,255,255,.035) 23%,
+    transparent 48%,
+    rgba(255,255,255,.035) 100%
   );
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
+  pointer-events: none;
 }
 
-.folder:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:3;
-  border-radius:inherit;
-  pointer-events:none;
-  background:
-    linear-gradient(115deg,rgba(255,255,255,.20),transparent 25%,transparent 72%,rgba(255,255,255,.12)),
-    linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%);
-  box-shadow:inset 0 0 20px rgba(255,255,255,.045);
+/* Folder label */
+
+.folder-content {
+  position: absolute;
+  z-index: 3;
+  left: 17px;
+  right: 15px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
 }
 
-.folder-inner {
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  border-radius:inherit;
-  background:#080808;
+.folder-number {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.7);
+  margin-bottom: 5px;
 }
 
-.folder-art {
-  position:absolute;
-  inset:0;
-  background-size:cover;
-  background-position:center;
-  transition:transform .8s ease,filter .8s ease;
-  filter:brightness(.76) saturate(.85);
+.folder-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(15px, 2vw, 21px);
+  font-weight: 500;
+  letter-spacing: -.6px;
 }
 
-.folder:hover .folder-art {
-  transform:scale(1.06);
-  filter:brightness(.95) saturate(1);
+.folder-open {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 14px;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,.08);
+  transition: background .3s ease, transform .3s ease;
 }
 
-/* Image covers */
-
-.art-1 {
-  background-image:url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85");
+.project-folder:hover .folder-open {
+  background: white;
+  color: black;
+  transform: rotate(45deg);
 }
 
-.art-2 {
-  background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85");
-}
-
-.art-3 {
-  background-image:url("https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=85");
-}
-
-.art-4 {
-  background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85");
-}
-
-.art-5 {
-  background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85");
-}
-
-.folder-inner:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(0,0,0,.10) 5%,transparent 35%,rgba(0,0,0,.88) 100%),
-    linear-gradient(90deg,rgba(0,0,0,.15),transparent 60%);
-}
-
-.folder-top {
-  position:absolute;
-  top:20px;
-  left:22px;
-  right:22px;
-  display:flex;
-  justify-content:space-between;
-  z-index:4;
-}
-
-.folder-top span,.folder-bottom .sub {
-  font-family:var(--mono);
-  font-size:9px;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-  text-shadow:0 2px 8px rgba(0,0,0,.9);
-}
-
-.folder-top span:last-child {color:#ccc}
+/* Folder lower edge */
 
 .folder-bottom {
-  position:absolute;
-  left:23px;
-  right:23px;
-  bottom:22px;
-  z-index:4;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:10px;
+  position: absolute;
+  bottom: -4px;
+  left: 7px;
+  right: 7px;
+  height: 8px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(0,0,0,.35));
+  z-index: -1;
 }
 
-.folder-bottom h3 {
-  font-size:clamp(19px,2.5vw,34px);
-  line-height:1;
-  letter-spacing:-.06em;
-  margin:0 0 10px;
-  text-shadow:0 3px 15px rgba(0,0,0,.9);
+/* Staircase arrangement */
+
+.folder-1 {
+  left: 3%;
+  bottom: 0%;
+  z-index: 1;
 }
 
-.folder-bottom .sub {color:#ddd}
-
-.open-circle {
-  width:42px;
-  height:42px;
-  border:1px solid rgba(255,255,255,.85);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:20px;
-  flex:none;
-  background:rgba(255,255,255,.08);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.4);
+.folder-2 {
+  left: 17%;
+  bottom: 17%;
+  z-index: 2;
 }
 
-.folder-link {
-  position:absolute;
-  inset:0;
-  z-index:8;
-  border-radius:inherit;
+.folder-3 {
+  left: 31%;
+  bottom: 34%;
+  z-index: 3;
 }
 
-/* ASCENDING POSITIONS */
-
-.folder:nth-of-type(1) {
-  left:0%;
-  top:53%;
-  z-index:5;
+.folder-4 {
+  left: 45%;
+  bottom: 51%;
+  z-index: 4;
 }
 
-.folder:nth-of-type(2) {
-  left:16%;
-  top:39%;
-  z-index:6;
+.folder-5 {
+  left: 59%;
+  bottom: 68%;
+  z-index: 5;
 }
 
-.folder:nth-of-type(3) {
-  left:32%;
-  top:25%;
-  z-index:7;
-}
+/* Scroll indicator */
 
-.folder:nth-of-type(4) {
-  left:48%;
-  top:11%;
-  z-index:8;
-}
-
-.folder:nth-of-type(5) {
-  left:64%;
-  top:-3%;
-  z-index:9;
-}
-
-/* Curved light trail */
-
-.light-trail {
-  position:absolute;
-  left:-5%;
-  top:35%;
-  width:115%;
-  height:48%;
-  border:1px solid rgba(255,255,255,.32);
-  border-radius:50%;
-  transform:rotate(-19deg);
-  pointer-events:none;
-  z-index:1;
-  filter:drop-shadow(0 0 5px rgba(255,255,255,.4));
-  opacity:.7;
-}
-
-.hero-bottom {
-  position:absolute;
-  bottom:30px;
-  left:4.2vw;
-  right:4.2vw;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:12;
-}
-
-.scroll-note {
-  display:flex;
-  align-items:center;
-  gap:18px;
-  color:#c9c9c4;
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 7%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .scroll-line {
-  width:90px;
-  height:1px;
-  background:linear-gradient(90deg,#fff,transparent);
+  width: 50px;
+  height: 1px;
+  background: #555;
+  overflow: hidden;
 }
 
-.stack-count {
-  font:11px var(--mono);
-  letter-spacing:.12em;
+.scroll-line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: white;
+  transform: translateX(-100%);
+  animation: scrollLine 2s infinite ease-in-out;
+}
+
+@keyframes scrollLine {
+  to { transform: translateX(100%); }
+}
+
+.scroll-count {
+  position: absolute;
+  bottom: 32px;
+  right: 7%;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 /* ABOUT */
 
 .section {
-  padding:130px 8vw;
-  position:relative;
+  padding: 150px 7%;
+  position: relative;
 }
 
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  gap:35px;
-  align-items:flex-end;
-  margin-bottom:65px;
-}
-
-.section h2 {
-  font-size:clamp(38px,6vw,76px);
-  line-height:1;
-  letter-spacing:-.07em;
-  margin:15px 0 0;
-}
-
-.section-head p {
-  max-width:300px;
-  color:#aaa;
-  font-size:13px;
-  line-height:1.8;
+.section-label {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 35px;
 }
 
 .about-grid {
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:9vw;
-  align-items:center;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 10%;
+  align-items: center;
 }
 
-.portrait-wrap {
-  max-width:360px;
-  aspect-ratio:4/5;
-  background:#151515;
-  overflow:hidden;
-  border:1px solid var(--line);
+.about-copy h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 5vw, 65px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  font-weight: 500;
+  max-width: 650px;
 }
-
-.portrait-wrap img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  filter:grayscale(1);
-}
-
-.about-copy {max-width:650px}
 
 .about-copy p {
-  font-size:clamp(19px,2.5vw,30px);
-  line-height:1.55;
-  letter-spacing:-.035em;
-  color:#ddd;
+  margin-top: 28px;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 490px;
 }
 
-.about-copy .small {
-  font-size:13px;
-  line-height:1.9;
-  color:#92928e;
-  letter-spacing:0;
+.about-image {
+  width: 100%;
+  max-width: 350px;
+  justify-self: end;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #171717;
+  border: 1px solid rgba(255,255,255,.12);
 }
 
-/* MARQUEE */
-
-.marquee {
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:25px 0;
-  overflow:hidden;
-  white-space:nowrap;
-}
-
-.marquee-track {
-  display:inline-block;
-  animation:marquee 28s linear infinite;
-  font-size:clamp(23px,4vw,48px);
-  font-weight:700;
-  letter-spacing:-.06em;
-}
-
-.marquee-track span {padding:0 28px;color:#777}
-
-@keyframes marquee {
-  to {transform:translateX(-50%)}
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%);
 }
 
 /* EXPERTISE */
 
-.services {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--line);
+.expertise {
+  border-top: 1px solid var(--line);
 }
 
-.service {
-  padding:28px 22px 30px 0;
-  border-bottom:1px solid var(--line);
-  min-height:220px;
+.expertise h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 6vw, 76px);
+  letter-spacing: -3px;
+  font-weight: 500;
+  margin-bottom: 65px;
 }
 
-.service:not(:first-child) {
-  padding-left:25px;
-  border-left:1px solid var(--line);
+.expertise-list {
+  border-top: 1px solid var(--line);
 }
 
-.service .num {font:10px var(--mono);color:#777}
-
-.service h3 {
-  font-size:22px;
-  letter-spacing:-.05em;
-  margin:50px 0 12px;
+.expertise-item {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
-.service p {
-  font-size:12px;
-  line-height:1.8;
-  color:#92928e;
-  max-width:260px;
+.expertise-item h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(19px, 3vw, 29px);
+  font-weight: 400;
+  letter-spacing: -1px;
 }
 
-.tools {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:34px;
+.expertise-item span {
+  color: #777;
+  font-size: 11px;
 }
 
-.tool {
-  border:1px solid var(--line);
-  padding:12px 16px;
-  border-radius:99px;
-  font:10px var(--mono);
-  letter-spacing:.08em;
-  color:#c9c9c4;
+/* TOOLS MARQUEE */
+
+.marquee-wrap {
+  overflow: hidden;
+  padding: 38px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(25px, 4vw, 48px);
+  color: #777;
+  margin-right: 55px;
+  white-space: nowrap;
+  letter-spacing: -1.5px;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
 /* CONTACT */
 
-.contact {padding-bottom:100px}
+.contact {
+  padding: 150px 7% 100px;
+}
 
 .contact h2 {
-  max-width:850px;
-  font-size:clamp(48px,9vw,120px);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(45px, 9vw, 110px);
+  line-height: .95;
+  letter-spacing: -5px;
+  font-weight: 500;
+  max-width: 900px;
 }
 
-.contact-links {
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-  margin-top:40px;
+.contact-link {
+  display: inline-block;
+  margin-top: 45px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid white;
+  font-size: 14px;
+  transition: opacity .3s ease;
 }
 
-.contact-links a {
-  font:11px var(--mono);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  border-bottom:1px solid #777;
-  padding-bottom:8px;
+.contact-link:hover {
+  opacity: .6;
 }
+
+.socials {
+  display: flex;
+  gap: 25px;
+  margin-top: 55px;
+}
+
+.socials a {
+  font-size: 12px;
+  color: #888;
+  transition: color .3s ease;
+}
+
+.socials a:hover {
+  color: white;
+}
+
+/* FOOTER */
 
 footer {
-  padding:25px 4.2vw;
-  border-top:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  color:#777;
-  font:10px var(--mono);
-  letter-spacing:.1em;
-  text-transform:uppercase;
+  border-top: 1px solid var(--line);
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-/* REVEALS */
-
-.reveal {
-  opacity:0;
-  transform:translateY(28px);
-  transition:opacity .8s ease,transform .8s ease;
+footer a {
+  transition: color .3s ease;
 }
 
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
+footer a:hover {
+  color: white;
 }
 
-/* TABLET */
+/* RESPONSIVE */
 
-@media(max-width:1000px) and (min-width:801px) {
-  .hero-copy {width:34%}
-  .stack-zone {width:70%;right:-3%}
-  .folder {width:46%;height:39%}
-  .folder:nth-of-type(1) {left:0%;top:55%}
-  .folder:nth-of-type(2) {left:14%;top:41%}
-  .folder:nth-of-type(3) {left:28%;top:27%}
-  .folder:nth-of-type(4) {left:42%;top:13%}
-  .folder:nth-of-type(5) {left:56%;top:-1%}
-}
-
-/* MOBILE */
-
-@media(max-width:800px) {
+@media (max-width: 700px) {
   header {
-    height:70px;
-    padding:0 6vw;
+    padding: 24px 6%;
   }
 
-  .logo {font-size:19px}
+  .logo {
+    font-size: 17px;
+  }
 
   .nav {
-    display:none;
-    position:absolute;
-    top:69px;
-    left:0;
-    right:0;
-    padding:25px 6vw 30px;
-    background:#090909;
-    border-bottom:1px solid var(--line);
-    flex-direction:column;
-    align-items:flex-start;
-    gap:23px;
+    gap: 14px;
   }
 
-  .nav.open {display:flex}
-
-  .talk {
-    margin-left:auto;
-    margin-right:16px;
-    padding:10px 13px;
-    font-size:9px;
+  .nav a {
+    font-size: 10px;
   }
-
-  .menu-btn {display:block}
 
   .hero {
-    height:340vh;
-    min-height:2300px;
+    height: 590vh;
   }
 
-  .hero-stage {
-    min-height:620px;
-    padding:110px 6vw 35px;
-    display:block;
+  .hero-sticky {
+    min-height: 620px;
   }
 
-  .hero-copy {
-    width:100%;
-    max-width:340px;
-    margin:0;
+  .hero-heading {
+    top: 15%;
+    left: 6%;
   }
 
-  .hero-copy .eyebrow {margin-bottom:18px}
-
-  h1 {
-    font-size:clamp(48px,13vw,72px);
-    max-width:360px;
-    margin-bottom:15px;
+  .hero-heading h1 {
+    font-size: clamp(37px, 10vw, 55px);
+    letter-spacing: -2.5px;
   }
 
-  .hero-copy p {
-    font-size:9px;
-    max-width:210px;
-    line-height:1.7;
+  .hero-intro {
+    top: 27%;
+    left: 6%;
+    right: auto;
+    max-width: 230px;
+    font-size: 11px;
   }
 
-  .stack-zone {
-    top:37%;
-    left:0;
-    right:auto;
-    width:100%;
-    height:57%;
-    perspective:1100px;
-    perspective-origin:50% 45%;
+  .folder-stage {
+    width: 100%;
+    height: 390px;
+    top: 63%;
   }
 
-  .folder {
-    width:59%;
-    height:43%;
-    border-radius:9px;
+  .project-folder {
+    width: clamp(155px, 48vw, 215px);
+    height: clamp(115px, 30vw, 135px);
   }
 
-  .folder:before {
-    top:-17px;
-    height:18px;
+  .folder-tab {
+    left: 12px;
+    top: -13px;
+    height: 22px;
+    border-radius: 7px 8px 0 0;
   }
 
-  .folder:nth-of-type(1) {
-    left:0%;
-    top:57%;
+  .folder-back {
+    border-radius: 10px 10px 9px 9px;
   }
 
-  .folder:nth-of-type(2) {
-    left:10%;
-    top:43%;
+  .folder-cover {
+    inset: 5px 0 0 0;
+    border-radius: 7px 8px 9px 9px;
   }
 
-  .folder:nth-of-type(3) {
-    left:20%;
-    top:29%;
+  .folder-content {
+    left: 11px;
+    right: 10px;
+    bottom: 10px;
   }
 
-  .folder:nth-of-type(4) {
-    left:30%;
-    top:15%;
+  .folder-content h3 {
+    font-size: 15px;
   }
 
-  .folder:nth-of-type(5) {
-    left:40%;
-    top:1%;
+  .folder-number {
+    font-size: 8px;
+    margin-bottom: 3px;
   }
 
-  .folder-top {
-    top:13px;
-    left:13px;
-    right:13px;
+  .folder-open {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
   }
 
-  .folder-top span,.folder-bottom .sub {
-    font-size:7px;
+  .folder-1 { left: 1%; bottom: 0%; }
+  .folder-2 { left: 12%; bottom: 16%; }
+  .folder-3 { left: 23%; bottom: 32%; }
+  .folder-4 { left: 34%; bottom: 48%; }
+  .folder-5 { left: 45%; bottom: 64%; }
+
+  .scroll-indicator {
+    left: 6%;
+    bottom: 22px;
+    font-size: 8px;
   }
 
-  .folder-bottom {
-    left:13px;
-    right:13px;
-    bottom:14px;
+  .scroll-count {
+    right: 6%;
+    bottom: 22px;
   }
 
-  .folder-bottom h3 {
-    font-size:clamp(18px,5.2vw,27px);
-    max-width:160px;
-    margin-bottom:7px;
+  .section {
+    padding: 100px 6%;
   }
-
-  .open-circle {
-    width:32px;
-    height:32px;
-    font-size:16px;
-  }
-
-  .light-trail {
-    top:42%;
-    height:35%;
-  }
-
-  .stack-floor {
-    height:13%;
-    left:-25%;
-    right:-25%;
-  }
-
-  .hero-bottom {
-    bottom:20px;
-    left:6vw;
-    right:6vw;
-  }
-
-  .scroll-note {gap:10px}
-  .scroll-note .mono {font-size:8px}
-  .scroll-line {width:45px}
-  .stack-count {font-size:9px}
-
-  .section {padding:90px 7vw}
-
-  .section-head {
-    display:block;
-    margin-bottom:40px;
-  }
-
-  .section-head p {margin-top:20px}
 
   .about-grid {
-    grid-template-columns:1fr;
-    gap:40px;
+    grid-template-columns: 1fr;
+    gap: 45px;
   }
 
-  .portrait-wrap {max-width:280px}
-
-  .services {grid-template-columns:1fr}
-
-  .service,.service:not(:first-child) {
-    padding:24px 0;
-    border-left:0;
-    min-height:auto;
+  .about-copy h2 {
+    letter-spacing: -2px;
   }
 
-  .service h3 {margin:25px 0 10px}
+  .about-image {
+    justify-self: start;
+    max-width: 280px;
+  }
 
-  .contact {padding-bottom:75px}
+  .expertise h2 {
+    letter-spacing: -2px;
+    margin-bottom: 45px;
+  }
+
+  .expertise-item {
+    padding: 23px 0;
+  }
+
+  .expertise-item span {
+    font-size: 9px;
+    text-align: right;
+  }
+
+  .contact {
+    padding: 110px 6% 80px;
+  }
+
+  .contact h2 {
+    letter-spacing: -3px;
+  }
 
   footer {
-    padding:22px 6vw;
-    font-size:8px;
+    padding: 22px 6%;
+    font-size: 9px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  html {scroll-behavior:auto}
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
+@media (max-width: 380px) {
+  .nav {
+    gap: 9px;
+  }
+
+  .nav a {
+    font-size: 9px;
+  }
+
+  .folder-stage {
+    top: 64%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -886,318 +780,315 @@ footer {
 
 <body>
 
-<div class="progress" id="progress"></div>
-<div class="noise"></div>
-
 <header>
-  <a class="logo" href="#top">DAMIKUL.</a>
+  <a href="#" class="logo">DAMIKUL<span style="color:#777">.</span></a>
 
-  <nav class="nav" id="nav">
+  <nav class="nav">
     <a href="#about">About</a>
-    <a href="#work">Work</a>
+    <a href="#work">Selected work</a>
     <a href="#expertise">Expertise</a>
     <a href="#contact">Contact</a>
   </nav>
-
-  <a class="talk" href="mailto:damikul1o@gmail.com">Let’s talk ↗</a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU +</button>
 </header>
 
-<main id="top">
+<main>
+
+<!-- PROJECT FOLDERS -->
 
 <section class="hero" id="work">
-  <div class="hero-stage">
-    <div class="hero-grid"></div>
+  <div class="hero-sticky">
 
-    <div class="hero-copy">
-      <span class="eyebrow">— 01 / 05 Selected work</span>
-      <h1>Some things<br>I’ve <span>created.</span></h1>
-      <p>Explore my work through a new perspective.</p>
+    <div class="hero-heading">
+      <div class="eyebrow">Independent creative portfolio</div>
+      <h1>Some things<br>I've created.</h1>
     </div>
 
-    <div class="stack-zone">
-      <div class="stack-glow"></div>
-      <div class="light-trail"></div>
-      <div class="stack-floor"></div>
+    <p class="hero-intro">
+      Explore my work through a new perspective.
+      A collection of visuals, stories and experiments.
+    </p>
 
-      <article class="folder">
-        <div class="folder-inner">
-          <div class="folder-art art-1"></div>
-          <div class="folder-top">
-            <span>01 / X · VIDEO</span>
-            <span>SELECTED WORK</span>
-          </div>
-          <div class="folder-bottom">
+    <div class="folder-stage">
+
+      <a class="project-folder folder-1"
+         href="https://x.com/damikul_/status/2114611855972823504/video/1?a=d5htSwB179C_LOzFSuc&s=46"
+         target="_blank" rel="noopener">
+        <div class="folder-tab"></div>
+        <div class="folder-back"></div>
+        <div class="folder-cover">
+          <img src="https://www.acfm.edu.in/_next/image?q=75&url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F0ouil1yk%2Fproduction%2Fd7a7c5ec58cc486d2ff2c4ca6d758c517e6c902c-1536x1024.webp%3Fw%3D1024%26q%3D80&w=1920"
+               alt="Cinematic film production scene">
+          <div class="folder-content">
             <div>
-              <h3>Creative<br>Visuals</h3>
-              <div class="sub">Cinematic storytelling</div>
+              <span class="folder-number">01 / PROJECT</span>
+              <h3>AI Film</h3>
             </div>
-            <span class="open-circle">↗</span>
+            <span class="folder-open">↗</span>
           </div>
         </div>
-        <a class="folder-link" href="https://x.com/damikul_/status/2114611855972823504/video/1?a=d5htSwB179C_LOzFSuc&s=46" target="_blank" rel="noopener" aria-label="Open Creative Visuals"></a>
-      </article>
+        <div class="folder-bottom"></div>
+      </a>
 
-      <article class="folder">
-        <div class="folder-inner">
-          <div class="folder-art art-2"></div>
-          <div class="folder-top">
-            <span>02 / X · VIDEO</span>
-            <span>SELECTED WORK</span>
-          </div>
-          <div class="folder-bottom">
+      <a class="project-folder folder-2"
+         href="https://x.com/damikul_/status/2107588917625037304/video/1?a=B9HfaZriGC8eeblxW2E&s=46"
+         target="_blank" rel="noopener">
+        <div class="folder-tab"></div>
+        <div class="folder-back"></div>
+        <div class="folder-cover">
+          <img src="https://images.squarespace-cdn.com/content/v1/656740829ce80b67e6efd0e2/fd80ef4f-60c7-45a0-bc6c-5f7193826642/mattshadbolt_A_stunning_cinematic_character_scene_from_an_80s_W_2c2f4055-0260-47d5-ac7b-f8bd21ee5763.webp"
+               alt="Cinematic character scene">
+          <div class="folder-content">
             <div>
-              <h3>Motion &<br>Creativity</h3>
-              <div class="sub">Visual experiments</div>
+              <span class="folder-number">02 / PROJECT</span>
+              <h3>Visual Stories</h3>
             </div>
-            <span class="open-circle">↗</span>
+            <span class="folder-open">↗</span>
           </div>
         </div>
-        <a class="folder-link" href="https://x.com/damikul_/status/2107588917625037304/video/1?a=B9HfaZriGC8eeblxW2E&s=46" target="_blank" rel="noopener" aria-label="Open Motion and Creativity"></a>
-      </article>
+        <div class="folder-bottom"></div>
+      </a>
 
-      <article class="folder">
-        <div class="folder-inner">
-          <div class="folder-art art-3"></div>
-          <div class="folder-top">
-            <span>03 / X · VIDEO</span>
-            <span>SELECTED WORK</span>
-          </div>
-          <div class="folder-bottom">
+      <a class="project-folder folder-3"
+         href="https://x.com/damikul_/status/2112606301964337325/video/1?a=kW98feG-tOc7kyU3_kI&s=46"
+         target="_blank" rel="noopener">
+        <div class="folder-tab"></div>
+        <div class="folder-back"></div>
+        <div class="folder-cover">
+          <img src="https://sarginsons.com/media/bhxjl2ub/fluid-metal-form-2.png?quality=85"
+               alt="Metallic 3D form">
+          <div class="folder-content">
             <div>
-              <h3>Visual<br>Storytelling</h3>
-              <div class="sub">AI-powered creation</div>
+              <span class="folder-number">03 / PROJECT</span>
+              <h3>3D Motion</h3>
             </div>
-            <span class="open-circle">↗</span>
+            <span class="folder-open">↗</span>
           </div>
         </div>
-        <a class="folder-link" href="https://x.com/damikul_/status/2112606301964337325/video/1?a=kW98feG-tOc7kyU3_kI&s=46" target="_blank" rel="noopener" aria-label="Open Visual Storytelling"></a>
-      </article>
+        <div class="folder-bottom"></div>
+      </a>
 
-      <article class="folder">
-        <div class="folder-inner">
-          <div class="folder-art art-4"></div>
-          <div class="folder-top">
-            <span>04 / TIKTOK</span>
-            <span>SELECTED WORK</span>
-          </div>
-          <div class="folder-bottom">
+      <a class="project-folder folder-4"
+         href="https://vt.tiktok.com/ZSGsE7L6n/"
+         target="_blank" rel="noopener">
+        <div class="folder-tab"></div>
+        <div class="folder-back"></div>
+        <div class="folder-cover">
+          <img src="https://supra-ai-photo-studio.sktch.io/images/blog/hyperreal-cinematic-scene-of-a-minimalist-perfume.png"
+               alt="Cinematic product visual">
+          <div class="folder-content">
             <div>
-              <h3>Animation<br>& Stories</h3>
-              <div class="sub">3D animation</div>
+              <span class="folder-number">04 / PROJECT</span>
+              <h3>Motion Design</h3>
             </div>
-            <span class="open-circle">↗</span>
+            <span class="folder-open">↗</span>
           </div>
         </div>
-        <a class="folder-link" href="https://vt.tiktok.com/ZSGsE7L6n/" target="_blank" rel="noopener" aria-label="Open Animation and Stories"></a>
-      </article>
+        <div class="folder-bottom"></div>
+      </a>
 
-      <article class="folder">
-        <div class="folder-inner">
-          <div class="folder-art art-5"></div>
-          <div class="folder-top">
-            <span>05 / TIKTOK</span>
-            <span>SELECTED WORK</span>
-          </div>
-          <div class="folder-bottom">
+      <a class="project-folder folder-5"
+         href="https://vt.tiktok.com/ZSGsE4CsA/"
+         target="_blank" rel="noopener">
+        <div class="folder-tab"></div>
+        <div class="folder-back"></div>
+        <div class="folder-cover">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/9592bc90282497.5e13874bce680.jpg"
+               alt="Futuristic architectural visual">
+          <div class="folder-content">
             <div>
-              <h3>Creative<br>Experiments</h3>
-              <div class="sub">Digital storytelling</div>
+              <span class="folder-number">05 / PROJECT</span>
+              <h3>Creative Experiments</h3>
             </div>
-            <span class="open-circle">↗</span>
+            <span class="folder-open">↗</span>
           </div>
         </div>
-        <a class="folder-link" href="https://vt.tiktok.com/ZSGsE4CsA/" target="_blank" rel="noopener" aria-label="Open Creative Experiments"></a>
-      </article>
+        <div class="folder-bottom"></div>
+      </a>
+
     </div>
 
-    <div class="hero-bottom">
-      <div class="scroll-note">
-        <span class="mono">Scroll to explore</span>
-        <span class="scroll-line"></span>
-      </div>
-      <div class="stack-count" id="stackCount">01 / 05</div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"><span></span></div>
+      Scroll to explore
     </div>
+
+    <div class="scroll-count" id="scrollCount">01 — 05</div>
+
   </div>
 </section>
+
+<!-- ABOUT -->
 
 <section class="section" id="about">
-  <div class="section-head reveal">
-    <div>
-      <span class="eyebrow">— 02 / About</span>
-      <h2>Creative mind.<br>Digital craft.</h2>
-    </div>
-    <p>Ideas are everywhere. I turn them into visual experiences people remember.</p>
-  </div>
+  <div class="section-label">01 — About</div>
 
   <div class="about-grid">
-    <div class="portrait-wrap reveal">
-      <img src="IMG_8527.jpeg" alt="DAMIKUL portrait in black and white">
+    <div class="about-copy">
+      <h2>Creating visuals that make people stop and look.</h2>
+
+      <p>
+        I'm DAMIKUL — an AI creative specialist crafting cinematic videos,
+        3D animations, motion graphics and visual experiences that make
+        people stop and look.
+      </p>
+
+      <p>
+        I combine creative direction with emerging tools to bring ideas
+        to life — from concept and prompting to production and final edit.
+      </p>
     </div>
 
-    <div class="about-copy reveal">
-      <p>I’m DAMIKUL — an AI creative specialist crafting cinematic videos, 3D animations, motion graphics and visual experiences that make people stop and look.</p>
-      <p class="small">I combine creative direction with emerging tools to bring ideas to life — from concept and prompting to production and final edit.</p>
+    <div class="about-image">
+      <img src="IMG_8527.jpeg" alt="DAMIKUL portrait">
     </div>
   </div>
 </section>
 
-<div class="marquee">
-  <div class="marquee-track">
-    AI VIDEO <span>✳</span>
-    3D ANIMATION <span>✳</span>
-    MOTION DESIGN <span>✳</span>
-    VISUAL STORYTELLING <span>✳</span>
-    GRAPHIC DESIGN <span>✳</span>
-    AI VIDEO <span>✳</span>
-    3D ANIMATION <span>✳</span>
-    MOTION DESIGN <span>✳</span>
-    VISUAL STORYTELLING <span>✳</span>
-    GRAPHIC DESIGN <span>✳</span>
+<!-- EXPERTISE -->
+
+<section class="section expertise" id="expertise">
+  <div class="section-label">02 — What I do</div>
+  <h2>My expertise.</h2>
+
+  <div class="expertise-list">
+    <div class="expertise-item">
+      <h3>AI-powered video</h3>
+      <span>01</span>
+    </div>
+
+    <div class="expertise-item">
+      <h3>3D & Motion Design</h3>
+      <span>02</span>
+    </div>
+
+    <div class="expertise-item">
+      <h3>Graphic Design & Editing</h3>
+      <span>03</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>AI VIDEO</span>
+    <span>3D ANIMATION</span>
+    <span>MOTION DESIGN</span>
+    <span>VISUAL STORYTELLING</span>
+    <span>GRAPHIC DESIGN</span>
+    <span>AI VIDEO</span>
+    <span>3D ANIMATION</span>
+    <span>MOTION DESIGN</span>
+    <span>VISUAL STORYTELLING</span>
+    <span>GRAPHIC DESIGN</span>
   </div>
 </div>
 
-<section class="section" id="expertise">
-  <div class="section-head reveal">
-    <div>
-      <span class="eyebrow">— 03 / Expertise</span>
-      <h2>What I bring<br>to the frame.</h2>
-    </div>
-    <p>Creative thinking meets AI-powered production. From the first idea to the final frame.</p>
-  </div>
+<!-- CONTACT -->
 
-  <div class="services reveal">
-    <div class="service">
-      <span class="num">01 / CREATE</span>
-      <h3>AI-powered video</h3>
-      <p>Cinematic ads, AI-generated scenes, product visuals and short-form video content.</p>
-    </div>
+<section class="contact" id="contact">
+  <div class="section-label">03 — Get in touch</div>
 
-    <div class="service">
-      <span class="num">02 / ANIMATE</span>
-      <h3>3D & motion design</h3>
-      <p>3D animation, Roblox storytelling, motion graphics and dynamic visual sequences.</p>
-    </div>
+  <h2>Have an idea?<br>Let's create it.</h2>
 
-    <div class="service">
-      <span class="num">03 / DESIGN</span>
-      <h3>Graphic design & editing</h3>
-      <p>Visual identities, creative assets, image editing and polished post-production.</p>
-    </div>
-  </div>
+  <a class="contact-link" href="mailto:damikul1o@gmail.com">
+    damikul1o@gmail.com ↗
+  </a>
 
-  <div class="reveal">
-    <span class="eyebrow">— Tools in my workflow</span>
-    <div class="tools">
-      <span class="tool">CLAUDE</span>
-      <span class="tool">GEMINI</span>
-      <span class="tool">VEO</span>
-      <span class="tool">ELEVENLABS</span>
-      <span class="tool">CAPCUT</span>
-      <span class="tool">CHATGPT</span>
-    </div>
-  </div>
-</section>
+  <div class="socials">
+    <a href="https://www.tiktok.com/@damikulstudios?_r=1&_t=ZS-9COetNiGIZp"
+       target="_blank" rel="noopener">TikTok ↗</a>
 
-<section class="section contact" id="contact">
-  <span class="eyebrow reveal">— 04 / Contact</span>
-  <h2 class="reveal">Have an idea?<br>Let’s make it real.</h2>
-
-  <div class="contact-links reveal">
-    <a href="mailto:damikul1o@gmail.com">Email ↗</a>
-    <a href="https://www.tiktok.com/@damikulstudios?_r=1&_t=ZS-9COetNiGIZp" target="_blank" rel="noopener">TikTok ↗</a>
-    <a href="https://x.com/damikul_?s=11" target="_blank" rel="noopener">X / Twitter ↗</a>
+    <a href="https://x.com/damikul_?s=11"
+       target="_blank" rel="noopener">X / Twitter ↗</a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <span>DAMIKUL. © <span id="year"></span></span>
-  <a href="#top">Back to top ↑</a>
+  <span>© 2026 DAMIKUL</span>
+  <a href="#">Back to top ↑</a>
 </footer>
 
 <script>
-const folders = [...document.querySelectorAll('.folder')];
+/* SEQUENTIAL FOLDER SCROLL ANIMATION */
+
 const hero = document.querySelector('.hero');
-const count = document.getElementById('stackCount');
-const progressBar = document.getElementById('progress');
+const folders = [...document.querySelectorAll('.project-folder')];
+const scrollCount = document.getElementById('scrollCount');
 
-let ticking = false;
+let currentProgress = 0;
+let targetProgress = 0;
+let animationFrame = null;
 
-function updateStack() {
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function getScrollProgress() {
   const rect = hero.getBoundingClientRect();
-  const total = Math.max(1, hero.offsetHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, -rect.top / total));
+  const total = hero.offsetHeight - window.innerHeight;
 
-  const active = Math.min(5, Math.floor(progress * 5) + 1);
-  count.textContent = String(active).padStart(2,'0') + ' / 05';
+  if (total <= 0) return 0;
 
-  /* Gentle depth movement.
-     The folders keep their separate ascending positions. */
-
-  folders.forEach((folder, i) => {
-    const movement = progress * (i + 1) * 13;
-    const tilt = (i - 2) * 1.2;
-    folder.style.transform =
-      `translate3d(0,${movement}px,${i * 12}px) rotateY(${tilt}deg)`;
-  });
+  return clamp(-rect.top / total, 0, 1);
 }
 
-function onScroll() {
-  if (ticking) return;
+function updateFolders() {
+  targetProgress = getScrollProgress();
 
-  requestAnimationFrame(() => {
-    updateStack();
+  currentProgress += (targetProgress - currentProgress) * 0.09;
 
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - doc.clientHeight;
-    const percent = maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0;
+  folders.forEach((folder, index) => {
+    const start = index * (1 / folders.length);
+    const duration = 0.82 / folders.length;
+    const end = start + duration;
 
-    progressBar.style.width = percent + '%';
-    ticking = false;
+    const progress = clamp(
+      (currentProgress - start) / (end - start),
+      0,
+      1
+    );
+
+    const eased = progress * progress * (3 - 2 * progress);
+
+    const opacity = 1 - eased;
+    const moveDown = eased * 105;
+
+    folder.style.opacity = opacity;
+    folder.style.transform = `translate3d(0, ${moveDown}px, 0)`;
+    folder.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
   });
 
-  ticking = true;
+  const active = Math.min(
+    5,
+    Math.floor(currentProgress * 5) + 1
+  );
+
+  scrollCount.textContent =
+    String(active).padStart(2, '0') + ' — 05';
+
+  if (Math.abs(targetProgress - currentProgress) > 0.001) {
+    animationFrame = requestAnimationFrame(updateFolders);
+  } else {
+    animationFrame = null;
+  }
 }
 
-window.addEventListener('scroll',onScroll,{passive:true});
-window.addEventListener('resize',updateStack);
-updateStack();
+function requestFolderUpdate() {
+  targetProgress = getScrollProgress();
 
-/* Reveal sections */
+  if (!animationFrame) {
+    animationFrame = requestAnimationFrame(updateFolders);
+  }
+}
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-},{threshold:.12});
+window.addEventListener('scroll', requestFolderUpdate, { passive: true });
+window.addEventListener('resize', requestFolderUpdate);
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-/* Current year */
-
-document.getElementById('year').textContent = new Date().getFullYear();
-
-/* Mobile navigation */
-
-const menu = document.getElementById('menuBtn');
-const nav = document.getElementById('nav');
-
-menu.addEventListener('click',() => {
-  nav.classList.toggle('open');
-  menu.textContent = nav.classList.contains('open') ? 'CLOSE −' : 'MENU +';
-});
-
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click',() => {
-    nav.classList.remove('open');
-    menu.textContent = 'MENU +';
-  });
-});
+requestFolderUpdate();
 </script>
 
 </body>
